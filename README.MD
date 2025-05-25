@@ -1,13 +1,13 @@
-# Docker Compose Setup for Odoo 15
+# Docker Compose Setup for Odoo 17
 
 This Docker Compose setup is designed to create a development environment for Odoo 15 with a PostgreSQL database.
 
 ## First Step: Create Docker Network
 
-Before running the Docker Compose file, create the external network `my-network`:
+Before running the Docker Compose file, create the external network `my-network-17`:
 
 ```bash
-docker network create my-network
+docker network create my-network-17
 ```
 ## Usage
 

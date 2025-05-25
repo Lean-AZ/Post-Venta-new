@@ -1,0 +1,4 @@
+# Exclude all content from extra-addons directory
+/your_project/extra-addons/*
+.DS_Store
+your_project/.DS_Store

@@ -13,6 +13,7 @@ docker network create my-network-17
 
 Starting the Services run: 
 ```bash
+docker compose build --no-cache
 docker-compose up -d
 ```
 to start the services in detached mode.

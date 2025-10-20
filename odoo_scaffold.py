@@ -34,6 +34,13 @@ for init_file in init_files:
     with open(f"{init_file}/__init__.py", 'w') as file:
         file.write('# -*- coding: utf-8 -*-\n')
 
+# Create a .gitignore file
+with open(f"{module_name}/.gitignore", 'w') as file:
+    file.write("""__pycache__/
+models/__pycache__/
+.vscode/settings.json
+""")
+
 # Create a basic __manifest__.py file
 with open(f"{module_name}/__manifest__.py", 'w') as file:
     file.write(f"""# -*- coding: utf-8 -*-

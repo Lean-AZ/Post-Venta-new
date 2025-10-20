@@ -1,21 +1,27 @@
-# Dockerfile
 FROM odoo:17
 
 USER root
-
 RUN apt-get update && apt-get install -y \
-        build-essential \
-        python3-dev \
-        libldap2-dev \
-        libsasl2-dev \
-        libssl-dev \
+    build-essential \
+    python3-dev \
+    libldap2-dev \
+    libsasl2-dev \
+    libssl-dev \
     && rm -rf /var/lib/apt/lists/*
+
+# Copiamos requirements y los instalamos
+COPY ./config/requirements.txt /tmp/requirements.txt
+
+# Importante: instalar como root en el sistema, sin cache
+RUN pip3 install --no-cache-dir -r /tmp/requirements.txt \
+    && pip3 install --no-cache-dir debugpy pysftp==0.2.9
+
+# Copia de addons (opcional; puedes montar por volumen también)
+# COPY ./enterprise-addons /mnt/extra-addons/enterprise-addons
+RUN chown -R odoo:odoo /mnt/extra-addons
 
 USER odoo
 
-# now install both your requirements *and* debugpy
-RUN pip3 install -r /etc/odoo/requirements.txt debugpy
+# en tu Dockerfile
+CMD ["/usr/bin/odoo", "-c", "/etc/odoo/odoo.conf", "--dev", "xml"]
 
-COPY ./enterprise-addons /mnt/extra-addons/enterprise-addons
-
-CMD ["python3", "-m", "debugpy", "--listen", "0.0.0.0:5680", "--wait-for-client", "/usr/bin/odoo", "-c", "/etc/odoo/odoo.conf", "--dev", "xml"]

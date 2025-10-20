@@ -1,5 +1,7 @@
 # Exclude all content from extra-addons directory
 /your_project/extra-addons/*
 /your_project/your-addons/*
+
+# Ignore macOS system files
 .DS_Store
-your_project/.DS_Store
+**/.DS_Store

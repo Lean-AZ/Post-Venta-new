@@ -3,7 +3,7 @@
 # debugpy is used for debugging in a container.
 # The officially supported versions of the following packages are their
 # python3-* equivalent distributed in Ubuntu 22.04 and Debian 11
-debugpy
+# debugpy
 Babel==2.9.1 ; python_version < '3.11'  # min version = 2.6.0 (Focal with security backports)
 Babel==2.10.3 ; python_version >= '3.11'
 chardet==4.0.0 ; python_version < '3.11'  # (Jammy)
@@ -89,3 +89,29 @@ XlsxWriter==3.1.9 ; python_version >= '3.12'
 xlwt==1.3.0
 zeep==4.1.0 ; python_version < '3.11'  # (jammy)
 zeep==4.2.1 ; python_version >= '3.11'
+debugpy>=1.6.0
+
+# Data / utils
+pycountry>=19.8.18
+simplejson
+openupgradelib
+openpyxl
+beautifulsoup4
+bokeh==2.4.2
+mpld3==0.5.7
+py3o.formats
+py3o.template
+pdf2image
+pyzbar
+pysftp==0.2.9
+sentry_sdk<=1.9.0
+odoo_test_helper
+odoorpc
+mako
+astor
+josepy
+dnspython
+acme<2.0.0
+paramiko<4.0.0
+# dataclasses; python_version < "3.7"   # ← remove or keep with marker
+# cryptography==2.6.1                  # ← prefer: cryptography>=41.0.0

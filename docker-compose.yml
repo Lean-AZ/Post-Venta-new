@@ -1,7 +1,9 @@
 services:
   web:
     platform: linux/amd64
-    image: odoo:17
+    build:
+      context: .
+      dockerfile: Dockerfile
     depends_on:
       - dbtemp
     ports:

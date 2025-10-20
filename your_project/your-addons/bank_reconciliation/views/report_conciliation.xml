@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_reconciliation_report" model="ir.actions.report">
+        <field name="name">Reporte Conciliacion</field>
+        <field name="model">bank.reconciliation</field>
+        <field name="binding_model_id" ref="model_bank_reconciliation"/>
+        <field name="report_type">qweb-pdf</field>
+        <field name="print_report_name">'Conciliación - %s - %s' % (object.date, object.account_id.display_name)</field>
+        <field name="report_name">bank_reconciliation.bank_reconciliation_doc</field>
+        <field name="report_file">bank_reconciliation.bank_reconciliation_doc</field>
+        <field name="binding_type">report</field>
+        <field name="groups_id" eval="[(4, ref('bank_reconciliation.group_bank_reconciliation_user')),
+                                       (4, ref('bank_reconciliation.group_bank_reconciliation_manager'))]"/>
+    </record>
+
+
+    <template id="bank_reconciliation_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="bank_reconciliation.reconciliation_bank_document"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="reconciliation_bank_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <div class="row">
+                    <div class="col-auto">
+                        <strong>Fecha: </strong>
+                        <span t-field="o.date"/>
+                    </div>
+                    <div class="col-auto">
+                        <strong>Cuenta: </strong>
+                        <span t-field="o.account_id"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-auto">
+                        <h3><strong>Balance según banco </strong></h3>
+                        <div>
+                            <strong>Balance disponible según banco:</strong>
+                            <span t-field="o.current_balance1"/>
+                        </div>
+                        <div>
+                            <strong>Cheques en tránsito: </strong>
+                            <span t-field="o.current_checks1"/>
+                        </div>
+                        <div>
+                            <strong>Balance al corte del mes:</strong>
+                            <span t-field="o.final_balance1"/>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <div>
+                            <h3><strong>Balance según libro</strong></h3>
+                            <div>
+                                <strong>Balance anterior:</strong>
+                                <span t-field="o.previous_balance"/>
+                            </div>
+                            <div>
+                                <strong>Depositos emitidos:</strong>
+                                <span t-field="o.issued_deposits"/>
+                            </div>
+                            <div>
+                                <strong>Cheques emitidos:</strong>
+                                <span t-field="o.current_checks2"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <h3><strong>Resumen </strong></h3>
+                        <div>
+                            <strong>Total de conciliación del mes:</strong>
+                            <span t-field="o.total"/>
+                        </div>
+                        <div>
+                            <strong>Diferencia:</strong>
+                            <span t-field="o.difference"/>
+                        </div>
+
+                    </div>
+                </div>
+                <br/><br/>
+                <table class="table o_main_table">
+                    <thead>
+                        <tr>
+                            <th><strong>Fecha</strong></th>
+                            <th><strong>Referencia</strong></th>
+                            <th class="text-center"><strong>Cuenta</strong></th>
+                            <th class="text-right"><strong>Empresa</strong></th>
+                            <th class="text-right"><strong>Debito</strong></th>
+                            <th class="text-right"><strong>Credito</strong></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.reconciliation_line_ids" t-as="line">
+                            <td>
+                                <span t-field="line.date"/>
+                            </td>
+                            <td>
+                                <span t-field="line.ref"/>
+                            </td>
+                            <td class="text-center">
+                                <span t-field="line.account_id"/>
+                            </td>
+                            <td class="text-right">
+                                <span t-field="line.partner_id"/>
+                            </td>
+                            <td class="text-right">
+                                <span t-field="line.debit"/>
+                            </td>
+                            <td class="text-right">
+                                <span t-field="line.credit"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>
+

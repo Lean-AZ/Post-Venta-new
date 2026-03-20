@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stage_new_ghr" model="helpdesk.stage">
+        <field name="name">Nuevo</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="stage_diagnostic_ghr" model="helpdesk.stage">
+        <field name="name">Diagnóstico</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="stage_execution_ghr" model="helpdesk.stage">
+        <field name="name">En Ejecución</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="stage_validation_ghr" model="helpdesk.stage">
+        <field name="name">Validación / Firma</field>
+        <field name="sequence">30</field>
+    </record>
+</odoo>

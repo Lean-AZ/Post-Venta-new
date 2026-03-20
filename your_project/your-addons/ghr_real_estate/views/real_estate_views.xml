@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_real_estate_project_tree" model="ir.ui.view">
+        <field name="name">real.estate.project.tree</field>
+        <field name="model">real.estate.project</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="state == 'pre_sale'" 
+                  decoration-warning="state == 'construction'" 
+                  decoration-success="state == 'finished'" 
+                  decoration-muted="state == 'stopped'">
+                <field name="code" optional="show"/>
+                <field name="name"/>
+                <field name="city"/>
+                <field name="date_finish" widget="remaining_days"/>
+                <field name="state" widget="badge" 
+                       decoration-info="state == 'pre_sale'" 
+                       decoration-warning="state == 'construction'" 
+                       decoration-success="state == 'finished'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_real_estate_unit_tree" model="ir.ui.view">
+        <field name="name">real.estate.unit.tree</field>
+        <field name="model">real.estate.unit</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="warranty_status == False">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="floor"/>
+                <field name="unit_type"/>
+                <field name="partner_ids" widget="many2many_tags"/>
+                <field name="warranty_status" widget="boolean_toggle"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_real_estate_project_form" model="ir.ui.view">
+        <field name="name">real.estate.project.form</field>
+        <field name="model">real.estate.project</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" clickable="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Ej: Torre Parkside"/></h1>
+                    </div>
+                    <group>
+                        <group string="Datos Básicos">
+                            <field name="code"/>
+                            <field name="city"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Cronograma">
+                            <field name="date_start"/>
+                            <field name="date_finish"/>
+                        </group>
+                    </group>
+
+                    <group string="Personal de Post-Venta Predeterminado">
+                        <group>
+                            <field name="default_inspector_id" widget="many2one_avatar_user"/>
+                        </group>
+                        <group>
+                            <field name="default_technician_id" widget="many2one_avatar_user"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Amenidades" name="amenities">
+                            <field name="amenities" widget="html"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_real_estate_unit_form" model="ir.ui.view">
+        <field name="name">real.estate.unit.form</field>
+        <field name="model">real.estate.unit</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" clickable="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Número de Unidad"/>
+                        <h1><field name="name" placeholder="Ej: Apt. 502"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="unit_type"/>
+                            <field name="block"/>
+                            <field name="floor"/>
+                        </group>
+                        <group string="Estado de Garantía">
+                            <field name="delivery_date"/>
+                            <field name="warranty_end_date"/>
+                            <field name="warranty_status" widget="boolean_badge" decoration-success="warranty_status == True" decoration-danger="warranty_status == False"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Detalles Técnicos" name="tech_details">
+                            <group>
+                                <group string="Áreas (m²)">
+                                    <field name="area_const"/>
+                                    <field name="area_terrace"/>
+                                    <field name="area_total" font_weight="bold"/>
+                                </group>
+                                <group string="Distribución">
+                                    <field name="bedrooms"/>
+                                    <field name="bathrooms"/>
+                                    <field name="parking_slots"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Propietarios y Venta" name="owners">
+                            <group>
+                                <group>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="list_price"/>
+                                    <field name="sold_price"/>
+                                </group>
+                                <group>
+                                    <field name="seller_id" widget="many2one_avatar_user"/>
+                                </group>
+                            </group>
+                            <separator string="Dueños Asignados"/>
+                            <field name="partner_ids" widget="many2many_tags" placeholder="Añadir dueños..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_real_estate_project" model="ir.actions.act_window">
+        <field name="name">Proyectos Inmobiliarios</field>
+        <field name="res_model">real.estate.project</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer proyecto inmobiliario
+            </p>
+        </field>
+    </record>
+
+    <record id="action_real_estate_unit" model="ir.actions.act_window">
+        <field name="name">Unidades Inmobiliarias</field>
+        <field name="res_model">real.estate.unit</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Registra los apartamentos o locales
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_real_estate_root" 
+              name="GHR Real Estate" 
+              sequence="10" 
+              web_icon="ghr_real_estate,static/description/icon.png"/>
+
+    <menuitem id="menu_real_estate_operations" 
+              name="Operaciones" 
+              parent="menu_real_estate_root" 
+              sequence="10"/>
+
+    <menuitem id="menu_real_estate_project_action" 
+              name="Proyectos" 
+              parent="menu_real_estate_operations" 
+              action="action_real_estate_project" 
+              sequence="10"/>
+
+    <menuitem id="menu_real_estate_unit_action" 
+              name="Unidades" 
+              parent="menu_real_estate_operations" 
+              action="action_real_estate_unit" 
+              sequence="20"/>
+
+</odoo>

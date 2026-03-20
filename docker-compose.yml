@@ -9,6 +9,7 @@ services:
     ports:
       - "8069:8069"
     volumes:
+      - "odoo_data_17:/var/lib/odoo"
       - "./config:/etc/odoo"
       - "./your_project/your-addons:/mnt/extra-addons/your-addons"
       - "./your_project/extra-addons:/mnt/extra-addons/extra-addons"
@@ -31,3 +32,4 @@ networks:
 volumes:
   pg1709:
   pg1709_data:
+  odoo_data_17: # <--- Declarar el nuevo volumen

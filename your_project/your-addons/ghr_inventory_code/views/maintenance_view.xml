@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_maintenance_equipment_form_inherit_code_display" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.inherit.code.display</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="x_inventory_code" 
+                       force_save="1" 
+                       decoration-bf="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_maintenance_equipment_category_inherit_prefix" model="ir.ui.view">
+        <field name="name">maintenance.equipment.category.inherit.prefix</field>
+        <field name="model">maintenance.equipment.category</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_category_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="x_code_prefix" placeholder="Ej: EQUIPM"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_library_branch_tree" model="ir.ui.view">
+        <field name="name">library.branch.tree</field>
+        <field name="model">library.branch</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="address"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_library_branch" model="ir.actions.act_window">
+        <field name="name">Sucursales</field>
+        <field name="res_model">library.branch</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="view_library_author_form" model="ir.ui.view">
+        <field name="name">library.author.form</field>
+        <field name="model">library.author</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="nationality" placeholder="Ej: Mexicana, Española..."/>
+                    </group>
+                    <notebook>
+                        <page string="Libros Publicados">
+                            <field name="book_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_library_author" model="ir.actions.act_window">
+        <field name="name">Autores</field>
+        <field name="res_model">library.author</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_library_book_form" model="ir.ui.view">
+        <field name="name">library.book.form</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="available,loaned,lost"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="author_id"/>
+                            <field name="author_nationality"/>
+                            <field name="genre"/>
+                        </group>
+                        <group>
+                            <field name="date_published"/>
+                            <field name="publication_decade"/>
+                            <field name="isbn"/>
+                            <field name="branch_id"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Historial de Préstamos">
+                            <field name="loan_ids" readonly="1">
+                                <tree>
+                                    <field name="partner_id"/>
+                                    <field name="date_start"/>
+                                    <field name="date_return"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_library_book_tree" model="ir.ui.view">
+        <field name="name">library.book.tree</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="author_id"/>
+                <field name="genre"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_library_book_search" model="ir.ui.view">
+        <field name="name">library.book.search</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="author_id"/>
+                <field name="branch_id"/>
+                
+                <filter string="Disponibles" name="available" domain="[('state','=','available')]"/>
+
+                <group expand="0" string="Agrupar Por">
+                    <filter string="Autor" name="group_author" context="{'group_by': 'author_id'}"/>
+                    <filter string="Sucursal" name="group_branch" context="{'group_by': 'branch_id'}"/>
+                    <filter string="Década" name="group_decade" context="{'group_by': 'publication_decade'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_library_book" model="ir.actions.act_window">
+        <field name="name">Libros</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_library_book_search"/>
+    </record>
+
+    <record id="view_library_loan_form" model="ir.ui.view">
+        <field name="name">library.loan.form</field>
+        <field name="model">library.loan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_lend" string="Confirmar Préstamo" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_return" string="Registrar Devolución" type="object" class="oe_highlight" invisible="state != 'ongoing'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="book_id" readonly="state != 'draft'"/>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="date_start" readonly="state != 'draft'"/>
+                            <field name="date_return"/>
+                            <field name="date_real_return" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_library_loan_tree" model="ir.ui.view">
+        <field name="name">library.loan.tree</field>
+        <field name="model">library.loan</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="state == 'draft'" decoration-danger="state == 'ongoing'" decoration-muted="state == 'returned'">
+                <field name="book_id"/>
+                <field name="partner_id"/>
+                <field name="date_start"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_library_loan" model="ir.actions.act_window">
+        <field name="name">Préstamos</field>
+        <field name="res_model">library.loan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_library_root" name="Biblioteca" sequence="10"/>
+
+    <menuitem id="menu_catalog" name="Catálogo" parent="menu_library_root" sequence="1"/>
+    <menuitem id="menu_management" name="Gestión" parent="menu_library_root" sequence="5"/>
+
+    <menuitem id="menu_library_books" name="Libros" parent="menu_catalog" action="action_library_book"/>
+    <menuitem id="menu_library_authors" name="Autores" parent="menu_catalog" action="action_library_author"/>
+    
+    <menuitem id="menu_library_loans" name="Préstamos" parent="menu_management" action="action_library_loan"/>
+    <menuitem id="menu_library_branches" name="Sucursales" parent="menu_management" action="action_library_branch"/>
+
+</odoo>

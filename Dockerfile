@@ -7,6 +7,7 @@ RUN apt-get update && apt-get install -y \
     libldap2-dev \
     libsasl2-dev \
     libssl-dev \
+    poppler-utils \
     && rm -rf /var/lib/apt/lists/*
 
 # Copiamos requirements y los instalamos
